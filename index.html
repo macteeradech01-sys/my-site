@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAU TRADING PRO</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #080b11;
+    color: white;
+    background-image:
+        radial-gradient(ellipse at 50% -15%, rgba(35,100,210,.18), transparent 55%),
+        radial-gradient(ellipse at 100% 85%, rgba(25,75,155,.09), transparent 42%);
+}
+
+.container {
+    max-width: 480px;
+    margin: auto;
+}
+
+.panel {
+    background: linear-gradient(145deg, rgba(20,27,40,.97), rgba(12,16,24,.98));
+    border: 1px solid rgba(112,153,211,.22);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.28),
+        0 0 24px rgba(45,125,255,.12),
+        inset 0 1px 0 rgba(255,255,255,.035);
+    position: relative;
+    overflow: hidden;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(87,163,255,.65), transparent);
+    pointer-events: none;
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    color: #f3f7ff;
+    text-shadow: 0 0 18px rgba(63,139,255,.18);
+}
+
+.subtitle {
+    text-align: center;
+    color: #7f9fc9;
+    font-size: 12px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 17px;
+    margin-top: 0;
+    letter-spacing: 1px;
+    color: #e9f1ff;
+}
+
+label {
+    display: block;
+    color: #aab3c2;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: rgba(7,11,18,.92);
+    border: 1px solid rgba(116,145,190,.22);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus, select:focus {
+    border-color: #438cff;
+    box-shadow: 0 0 0 3px rgba(67,140,255,.12), 0 0 16px rgba(67,140,255,.08);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    border: 0;
+    padding: 14px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform .18s, filter .18s, box-shadow .18s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+.buy, .win {
+    background: #16834a;
+    box-shadow: 0 4px 16px rgba(22,131,74,.16);
+}
+
+.sell, .loss {
+    background: #d33b42;
+    box-shadow: 0 4px 16px rgba(211,59,66,.16);
+}
+
+.copy, .save {
+    background: linear-gradient(110deg,#2055a3,#347fe5);
+    border: 1px solid rgba(126,180,255,.25);
+    width: 100%;
+    box-shadow: 0 5px 18px rgba(40,100,187,.2);
+}
+
+.clear {
+    background: #202a3a;
+    border: 1px solid rgba(130,159,199,.16);
+}
+
+.delete {
+    background: #742d3a;
+    border: 1px solid rgba(255,110,125,.18);
+    padding: 8px 12px;
+}
+
+.results {
+    display: none;
+    margin-top: 20px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    background: linear-gradient(145deg,rgba(10,16,26,.98),rgba(13,19,30,.98));
+    border: 1px solid rgba(112,153,211,.17);
+    padding: 12px;
+    border-radius: 11px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.tp-price {
+    color: #65b4ff;
+}
+
+.sl-price {
+    color: #ff646b;
+}
+
+.status {
+    text-align: center;
+    color: #aab3c2;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+/* สถิติ 4 กล่อง */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.stat {
+    background: linear-gradient(145deg,rgba(10,16,26,.98),rgba(13,19,30,.98));
+    border: 1px solid rgba(112,153,211,.2);
+    border-radius: 11px;
+    padding: 14px 5px;
+    text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+    min-width: 0;
+}
+
+.stat small {
+    display: block;
+    color: #8995a7;
+    margin-bottom: 7px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.stat strong {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.green {
+    color: #32d583;
+}
+
+.red {
+    color: #ff646b;
+}
+
+.blue {
+    color: #65b4ff;
+}
+
+.history-item {
+    background: linear-gradient(145deg,rgba(10,16,26,.98),rgba(13,19,30,.98));
+    border: 1px solid rgba(112,153,211,.17);
+    border-radius: 11px;
+    padding: 14px;
+    margin-top: 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.history-detail {
+    color: #aab3c2;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 10px;
+}
+
+.win-label {
+    color: #32d583;
+}
+
+.loss-label {
+    color: #ff646b;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba(112,153,211,.18);
+    margin: 20px 0;
+}
+
+.empty {
+    text-align: center;
+    color: #788496;
+    font-size: 13px;
+    padding: 20px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="panel">
+        <h1>XAU TRADING</h1>
+        <div class="subtitle">TP & SL CALCULATOR</div>
+
+        <label>ENTRY PRICE</label>
+        <input type="number" id="entry" placeholder="0000.00" step="0.01">
+
+        <div class="buttons">
+            <button class="buy" onclick="calculate('BUY')">BUY</button>
+            <button class="sell" onclick="calculate('SELL')">SELL</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="status" id="direction"></div>
+            <div id="slList"></div>
+            <div id="tpList"></div>
+            <button class="copy" onclick="copySignal()">COPY SIGNAL</button>
+            <div class="status" id="copyMessage"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>TRADE HISTORY</h2>
+
+        <!-- สถิติแยก 4 กล่อง -->
+        <div class="stats">
+
+            <div class="stat">
+                <small>จำนวน</small>
+                <strong class="blue" id="totalTrades">0</strong>
+            </div>
+
+            <div class="stat">
+                <small>บวก POINTS</small>
+                <strong class="green" id="positivePoints">+0</strong>
+            </div>
+
+            <div class="stat">
+                <small>ลบ POINTS</small>
+                <strong class="red" id="negativePoints">-0</strong>
+            </div>
+
+            <div class="stat">
+                <small>WIN RATE</small>
+                <strong class="blue" id="winRate">0%</strong>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h2>ADD TRADE</h2>
+
+        <label>ENTRY PRICE</label>
+        <input type="number" id="historyEntry" placeholder="0000.00" step="0.01">
+
+        <label>TRADE TYPE</label>
+        <select id="historyType">
+            <option value="BUY">BUY</option>
+            <option value="SELL">SELL</option>
+        </select>
+
+        <label>TRADE RESULT</label>
+        <select id="historyResult" onchange="updateTPOptions()">
+            <option value="WIN">WIN</option>
+            <option value="LOSS">LOSS</option>
+        </select>
+
+        <label>TP ACHIEVED</label>
+        <select id="historyTP" onchange="updateCustomField()">
+            <option value="1">TP1 (+500 POINTS)</option>
+            <option value="2">TP2 (+700 POINTS)</option>
+            <option value="3">TP3 (+1100 POINTS)</option>
+            <option value="4">TP4 (+2600 POINTS)</option>
+            <option value="5">TP5 (+3900 POINTS)</option>
+            <option value="6">TP6 (+5400 POINTS)</option>
+            <option value="CUSTOM">CUSTOM TP</option>
+            <option value="SL">SL (-300 POINTS)</option>
+        </select>
+
+        <div id="customField" style="display:none;">
+            <label>CUSTOM POINTS</label>
+            <input type="number" id="customPoints" placeholder="เช่น 7000">
+        </div>
+
+        <button class="save" onclick="saveTrade()">SAVE HISTORY</button>
+
+        <hr>
+
+        <div class="history-top">
+            <h2>HISTORY LIST</h2>
+            <button class="clear" onclick="clearHistory()">CLEAR ALL</button>
+        </div>
+
+        <div id="historyList"></div>
+    </div>
+</div>
+
+<script>
+const points = [500, 700, 1100, 2600, 3900, 5400];
+
+let copyText = "";
+
+function calculate(type) {
+    const entry = Number(document.getElementById("entry").value);
+
+    if (!Number.isFinite(entry) || entry <= 0) {
+        alert("กรุณาใส่ราคา Entry");
+        return;
+    }
+
+    const sl = type === "BUY" ? entry - 3 : entry + 3;
+
+    document.getElementById("results").style.display = "block";
+    document.getElementById("direction").textContent = type + " SIGNAL";
+
+    document.getElementById("slList").innerHTML =
+        `<div class="result-row">
+            <span>STOP LOSS</span>
+            <strong class="sl-price">${sl.toFixed(2)}</strong>
+        </div>`;
+
+    const tpList = document.getElementById("tpList");
+    tpList.innerHTML = "";
+
+    copyText =
+        `xau ${type.toLowerCase()} ${entry.toFixed(2)}\n` +
+        `sl ${sl.toFixed(2)}\n\n`;
+
+    points.forEach((point, index) => {
+        const distance = point / 100;
+
+        const price = type === "BUY"
+            ? entry + distance
+            : entry - distance;
+
+        const formatted = price.toFixed(2);
+
+        copyText += `TP${index + 1} ${formatted} /+${point} points\n`;
+
+        tpList.innerHTML +=
+            `<div class="result-row">
+                <span>TP${index + 1}</span>
+                <strong class="tp-price">${formatted}</strong>
+            </div>`;
+    });
+}
+
+async function copySignal() {
+    if (!copyText) return;
+
+    try {
+        await navigator.clipboard.writeText(copyText);
+        document.getElementById("copyMessage").textContent = "✓ COPY SUCCESS";
+    } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = copyText;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        document.getElementById("copyMessage").textContent = "✓ COPY SUCCESS";
+    }
+}
+
+function getTrades() {
+    try {
+        return JSON.parse(localStorage.getItem("xauTrades")) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function updateTPOptions() {
+    const result = document.getElementById("historyResult").value;
+    const select = document.getElementById("historyTP");
+
+    if (result === "LOSS") {
+        select.value = "SL";
+        select.disabled = true;
+        document.getElementById("customField").style.display = "none";
+    } else {
+        select.disabled = false;
+        select.value = "1";
+    }
+}
+
+function updateCustomField() {
+    const value = document.getElementById("historyTP").value;
+
+    document.getElementById("customField").style.display =
+        value === "CUSTOM" ? "block" : "none";
+}
+
+function saveTrade() {
+    const entry = Number(document.getElementById("historyEntry").value);
+    const type = document.getElementById("historyType").value;
+    const result = document.getElementById("historyResult").value;
+    const tp = document.getElementById("historyTP").value;
+
+    if (!Number.isFinite(entry) || entry <= 0) {
+        alert("กรุณาใส่ราคา Entry");
+        return;
+    }
+
+    let earned = 0;
+    let tpName = "";
+
+    if (result === "LOSS") {
+        earned = -300;
+        tpName = "SL";
+
+    } else if (tp === "CUSTOM") {
+        const custom = Number(document.getElementById("customPoints").value);
+
+        if (!Number.isFinite(custom) || custom <= 0) {
+            alert("กรุณาใส่ CUSTOM POINTS");
+            return;
+        }
+
+        earned = custom;
+        tpName = "CUSTOM TP";
+
+    } else if (tp === "SL") {
+        alert("กรุณาเลือก TP สำหรับผล WIN");
+        return;
+
+    } else {
+        const index = Number(tp) - 1;
+        earned = points[index];
+        tpName = "TP" + tp;
+    }
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString("th-TH", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    const time = now.toLocaleTimeString("th-TH", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+
+    const trade = {
+        id: Date.now() + Math.random(),
+        entry: entry.toFixed(2),
+        type: type,
+        result: result,
+        tpName: tpName,
+        points: earned,
+        date: date,
+        time: time,
+        timestamp: now.getTime()
+    };
+
+    const trades = getTrades();
+    trades.unshift(trade);
+
+    try {
+        localStorage.setItem("xauTrades", JSON.stringify(trades));
+    } catch (error) {
+        alert("บันทึกไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม");
+        return;
+    }
+
+    document.getElementById("historyEntry").value = "";
+    document.getElementById("customPoints").value = "";
+    document.getElementById("historyResult").value = "WIN";
+
+    updateTPOptions();
+    renderHistory();
+}
+
+function deleteTrade(id) {
+    const confirmDelete = confirm("ต้องการลบประวัติรายการนี้ใช่ไหม?");
+    if (!confirmDelete) return;
+
+    const trades = getTrades().filter(trade => trade.id !== id);
+
+    localStorage.setItem("xauTrades", JSON.stringify(trades));
+    renderHistory();
+}
+
+function clearHistory() {
+    if (!confirm("ต้องการลบประวัติทั้งหมดใช่ไหม?")) return;
+
+    localStorage.removeItem("xauTrades");
+    renderHistory();
+}
+
+function renderHistory() {
+    const trades = getTrades();
+    const list = document.getElementById("historyList");
+
+    let wins = 0;
+    let losses = 0;
+    let positive = 0;
+    let negative = 0;
+
+    trades.forEach(trade => {
+        const tradePoints = Number(trade.points) || 0;
+
+        // รวมคะแนนบวกแยกต่างหาก
+        if (tradePoints > 0) {
+            positive += tradePoints;
+        }
+
+        // รวมคะแนนลบแยกต่างหาก
+        if (tradePoints < 0) {
+            negative += Math.abs(tradePoints);
+        }
+
+        if (trade.result === "WIN") {
+            wins++;
+        } else {
+            losses++;
+        }
+    });
+
+    const total = wins + losses;
+    const rate = total > 0 ? wins / total * 100 : 0;
+
+    // แสดงจำนวนรายการ
+    document.getElementById("totalTrades").textContent = total;
+
+    // แสดงคะแนนบวก
+    document.getElementById("positivePoints").textContent =
+        "+" + positive.toLocaleString();
+
+    // แสดงคะแนนลบ โดยไม่เอาไปหักกับคะแนนบวก
+    document.getElementById("negativePoints").textContent =
+        "-" + negative.toLocaleString();
+
+    // แสดง Win Rate
+    document.getElementById("winRate").textContent =
+        rate.toFixed(1) + "%";
+
+    if (trades.length === 0) {
+        list.innerHTML =
+            '<div class="empty">ยังไม่มีประวัติการเทรด</div>';
+        return;
+    }
+
+    list.innerHTML = "";
+
+    trades.forEach(trade => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+
+        const top = document.createElement("div");
+        top.className = "history-top";
+
+        const title = document.createElement("strong");
+        title.textContent = `XAU ${trade.type} ${trade.entry}`;
+
+        const status = document.createElement("strong");
+        status.textContent = trade.result;
+        status.className =
+            trade.result === "WIN" ? "win-label" : "loss-label";
+
+        top.append(title, status);
+
+        const detail = document.createElement("div");
+        detail.className = "history-detail";
+
+        const tpLine = document.createElement("div");
+        tpLine.textContent = `RESULT: ${trade.tpName}`;
+
+        const pointLine = document.createElement("div");
+        pointLine.textContent =
+            `POINTS: ${trade.points > 0 ? "+" : ""}${Number(trade.points).toLocaleString()}`;
+        pointLine.className = trade.points >= 0 ? "green" : "red";
+
+        const dateLine = document.createElement("div");
+        dateLine.textContent = `DATE: ${trade.date || "ไม่ระบุ"}`;
+
+        const timeLine = document.createElement("div");
+        timeLine.textContent = `TIME: ${trade.time || "--:--:--"}`;
+
+        detail.append(tpLine, pointLine, dateLine, timeLine);
+
+        const del = document.createElement("button");
+        del.className = "delete";
+        del.textContent = "DELETE";
+        del.style.marginTop = "10px";
+        del.onclick = () => deleteTrade(trade.id);
+
+        div.append(top, detail, del);
+        list.appendChild(div);
+    });
+}
+
+updateTPOptions();
+renderHistory();
+</script>
+</body>
+</html>
